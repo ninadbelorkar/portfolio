@@ -5,15 +5,21 @@
    ════════════════════════════════════════════════════════════════════ */
 
 :root {
+  color-scheme: dark;
   /* ── Colors ─────────────────────────────────────────────── */
-  --color-bg:       #F5F4F1;   /* page background */
-  --color-bg-2:     #EDEBE7;   /* alternate section background */
-  --color-surface:  #FFFFFF;   /* card / panel surface */
-  --color-fg:       #111111;   /* primary text */
-  --color-fg-2:     #4A4A4A;   /* secondary text */
-  --color-fg-3:     #888888;   /* muted text / metadata */
-  --color-border:   #E0DDD8;   /* dividers, card borders */
-  --color-accent:   #1F4FC4;   /* links, focus ring */
+  --color-bg:       #0D0D0F;   /* page background */
+  --color-bg-2:     #141417;   /* alternate section background */
+  --color-surface:  #18181C;   /* card / panel surface */
+  --color-fg:       #F4F4F5;   /* primary text */
+  --color-fg-2:     #B4B4BC;   /* secondary text */
+  --color-fg-3:     #7A7A85;   /* muted text / metadata */
+  --color-border:   #27272D;   /* dividers, card borders */
+  --color-accent:   #60A5FA;   /* links, focus ring */
+  --color-btn-primary-fg: #0D0D0F;
+  --color-dock-bg: rgba(24, 24, 28, 0.88);
+  --color-dock-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.30);
+  --color-modal-backdrop: rgba(9, 9, 11, 0.74);
+  --color-modal-shadow: 0 24px 64px -12px rgba(0, 0, 0, 0.65), 0 8px 24px -6px rgba(0, 0, 0, 0.40);
 
   /* ── Typography ─────────────────────────────────────────── */
   /* Display — hero name only */
@@ -72,8 +78,15 @@
   --radius-card: 12px;
   --radius-btn:  7px;
   --radius-dock: 9999px;
-  --shadow-card: 0 1px 4px rgba(0,0,0,0.04);
-  --shadow-card-hover: 0 8px 28px -6px rgba(0,0,0,0.10);
+  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.28);
+  --shadow-card-hover: 0 10px 30px -6px rgba(0, 0, 0, 0.50);
+}
+
+.logo-light-bg {
+  background-color: rgba(255, 255, 255, 0.92);
+  padding: 3px 6px;
+  border-radius: 6px;
+  box-sizing: content-box;
 }
 
 /* ════════════════════════════════════════════════════════════════════
@@ -97,6 +110,7 @@ body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-size: var(--text-body);
   line-height: var(--text-body-leading);
+  transition: background-color 0.2s ease, color 0.2s ease;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -201,6 +215,9 @@ section[id] { scroll-margin-top: 1rem; }
 
   /* Section eyebrow — less bottom margin */
   .eyebrow { margin-bottom: var(--sp-8); }
+
+  /* Footer right column aligns left when stacked on mobile */
+  .footer-right { align-items: flex-start !important; }
 }
 
 /* ── Small mobile (≤ 420px) ── */
@@ -213,4 +230,17 @@ section[id] { scroll-margin-top: 1rem; }
   .dock-btn { width: 32px !important; height: 32px !important; }
   .dock-icon { width: 14px !important; height: 14px !important; }
   .dock-inner { padding: 4px 6px !important; gap: 1px !important; }
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-fg-3);
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.footer-social-link:hover {
+  color: var(--color-fg);
+  transform: translateY(-1px);
 }

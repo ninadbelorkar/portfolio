@@ -11,7 +11,7 @@ export type Project = {
   whatIBuilt?: string
   engineering?: string
   technologies: string[]
-  poster?: string
+  companyLogo?: string
   github?: string
   liveDemo?: string
   additionalLinks?: ProjectLink[]
@@ -43,7 +43,7 @@ export const projects: Project[] = [
       'Prisma',
       'REST APIs',
     ],
-    poster: '/images/projects/ai-test-case.svg',  // replace with your actual image
+    companyLogo: '/images/projects/silicon-stack.png',
     github: 'https://github.com/ninadbelorkar/ai-test-case-management',
     featured: true,
     layout: 'wide',
@@ -70,7 +70,6 @@ export const projects: Project[] = [
       'ECR',
       'GitHub Actions',
     ],
-    poster: '/images/projects/videovault.svg',  // replace with your actual image
     github: 'https://github.com/ninadbelorkar/videovault',
     featured: true,
     layout: 'wide',

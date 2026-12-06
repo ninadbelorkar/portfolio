@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Home, Briefcase, FolderOpen, Wrench, User, Mail, FileText, ExternalLink, Download, X } from 'lucide-react'
 
@@ -14,6 +15,7 @@ const NAV = [
 ] as const
 
 export default function FloatingDock() {
+  const pathname = usePathname()
   const [active,      setActive]      = useState('home')
   const [hovered,     setHovered]     = useState<string | null>(null)
   const [resumeOpen,  setResumeOpen]  = useState(false)
@@ -65,6 +67,8 @@ export default function FloatingDock() {
     setResumeOpen(false)
   }
 
+  if (pathname?.startsWith('/projects')) return null
+
   return (
     /* Outer wrapper: fixed, centered horizontally */
     <div style={{ position: 'fixed', bottom: 0, left: '50%', transform: 'translateX(-50%)', zIndex: 50, paddingBottom: '20px', pointerEvents: 'none' }}>
@@ -81,9 +85,9 @@ export default function FloatingDock() {
           gap: '3px',
           padding: '6px 10px',
           borderRadius: 'var(--radius-dock)',
-          background: 'rgba(255,255,255,0.94)',
+          background: 'var(--color-dock-bg)',
           border: 'var(--border-1)',
-          boxShadow: '0 6px 24px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.05)',
+          boxShadow: 'var(--color-dock-shadow)',
           backdropFilter: 'blur(20px)',
           WebkitBackdropFilter: 'blur(20px)',
         }}>
@@ -105,7 +109,7 @@ export default function FloatingDock() {
                       style={{
                         position: 'absolute', bottom: '44px', left: '50%', transform: 'translateX(-50%)',
                         padding: '3px 8px', fontSize: '11px', fontWeight: 500,
-                        background: 'var(--color-fg)', color: '#fff',
+                        background: 'var(--color-fg)', color: 'var(--color-btn-primary-fg)',
                         borderRadius: '5px', whiteSpace: 'nowrap', pointerEvents: 'none',
                       }}
                     >
@@ -121,7 +125,7 @@ export default function FloatingDock() {
                   aria-current={isActive ? 'page' : undefined}
                   animate={{
                     backgroundColor: isActive ? 'var(--color-fg)' : 'rgba(0,0,0,0)',
-                    color: isActive ? '#ffffff' : 'var(--color-fg-3)',
+                    color: isActive ? 'var(--color-btn-primary-fg)' : 'var(--color-fg-3)',
                   }}
                   whileHover={isActive ? {} : { backgroundColor: 'var(--color-bg-2)', color: 'var(--color-fg)' }}
                   transition={{ duration: 0.14 }}
@@ -172,7 +176,7 @@ export default function FloatingDock() {
               aria-expanded={resumeOpen}
               animate={{
                 backgroundColor: resumeOpen ? 'var(--color-accent)' : 'rgba(0,0,0,0)',
-                color: resumeOpen ? '#fff' : 'var(--color-fg-3)',
+                color: resumeOpen ? 'var(--color-btn-primary-fg)' : 'var(--color-fg-3)',
               }}
               whileHover={resumeOpen ? {} : { backgroundColor: 'var(--color-bg-2)', color: 'var(--color-fg)' }}
               transition={{ duration: 0.14 }}

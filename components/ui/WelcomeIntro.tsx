@@ -50,7 +50,7 @@ export default function WelcomeIntro() {
           transition={{ duration: 0.55, ease: 'easeOut' }}
           style={{
             position: 'fixed', inset: 0, zIndex: 9999,
-            backgroundColor: '#F7F6F4',
+            backgroundColor: 'var(--color-bg)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             pointerEvents: 'none',
           }}
@@ -66,7 +66,7 @@ export default function WelcomeIntro() {
                 transition={{ duration: 0.38, ease: [0.25, 0.46, 0.45, 0.94] }}
                 style={{
                   fontSize: '17px', fontWeight: 500,
-                  color: '#6B6B6B', letterSpacing: '-0.01em',
+                  color: 'var(--color-fg-2)', letterSpacing: '-0.01em',
                 }}
               >
                 Welcome to my space.

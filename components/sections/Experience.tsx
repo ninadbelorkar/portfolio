@@ -100,29 +100,6 @@ function ExpItem({ exp, showDivider }: { exp: (typeof experience)[0]; showDivide
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--sp-3)', flexWrap: 'wrap' }}>
-          {/* Optional company logo — only rendered when logo path is set */}
-          {exp.logo && (
-            <div
-              style={{
-                width: '28px',
-                height: '28px',
-                borderRadius: '6px',
-                overflow: 'hidden',
-                border: 'var(--border-1)',
-                flexShrink: 0,
-                backgroundColor: 'var(--color-bg)',
-              }}
-            >
-              <Image
-                src={exp.logo}
-                alt={`${exp.company} logo`}
-                width={28}
-                height={28}
-                style={{ objectFit: 'contain', width: '100%', height: '100%' }}
-              />
-            </div>
-          )}
-
           <h3
             style={{
               fontSize: 'var(--text-title)',
@@ -135,18 +112,47 @@ function ExpItem({ exp, showDivider }: { exp: (typeof experience)[0]; showDivide
             {exp.role}
             <span style={{ fontWeight: 400, color: 'var(--color-fg-2)' }}>, {exp.company}</span>
           </h3>
+
+          {/* Optional company logo — only rendered when logo path is set */}
+          {exp.logo && (
+            <Image
+              src={exp.logo}
+              alt={`${exp.company} logo`}
+              width={exp.logoWidth ?? 26}
+              height={exp.logoHeight ?? 26}
+              className={exp.logo.includes('edunet') ? 'logo-light-bg' : undefined}
+              style={{
+                width: `${exp.logoWidth ?? 26}px`,
+                height: `${exp.logoHeight ?? 26}px`,
+                objectFit: 'contain',
+                flexShrink: 0,
+              }}
+            />
+          )}
         </div>
 
-        <time
-          style={{
-            fontSize: 'var(--text-meta)',
-            color: 'var(--color-fg-3)',
-            flexShrink: 0,
-            paddingTop: '2px',
-          }}
-        >
-          {exp.period}
-        </time>
+        <div style={{ textAlign: 'right', flexShrink: 0, paddingTop: '2px' }}>
+          <time
+            style={{
+              display: 'block',
+              fontSize: 'var(--text-meta)',
+              color: 'var(--color-fg-3)',
+            }}
+          >
+            {exp.period}
+          </time>
+          {exp.location && (
+            <p
+              style={{
+                fontSize: 'var(--text-meta)',
+                color: 'var(--color-fg-3)',
+                marginTop: '2px',
+              }}
+            >
+              {exp.location}
+            </p>
+          )}
+        </div>
       </div>
 
       {/* Description */}

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { projects } from '@/data/projects'
-import { ProjectCard } from '@/components/sections/Projects'
+import ProjectsShowcase from '@/components/projects/ProjectsShowcase'
 import Footer from '@/components/sections/Footer'
 import FadeIn from '@/components/ui/FadeIn'
 import { ArrowLeft } from 'lucide-react'
@@ -18,9 +18,6 @@ export const metadata: Metadata = {
 }
 
 export default function ProjectsPage() {
-  const featured = projects.filter(p => p.featured)
-  const all      = projects
-
   return (
     <>
       <main style={{ minHeight: '100vh', backgroundColor: 'var(--color-bg)' }}>
@@ -28,7 +25,7 @@ export default function ProjectsPage() {
         {/* Page header */}
         <div
           className="c"
-          style={{ paddingTop: 'var(--sp-12)', paddingBottom: 'var(--sp-12)' }}
+          style={{ paddingTop: 'var(--sp-12)', paddingBottom: 'var(--sp-10)' }}
         >
           <FadeIn>
             <Link
@@ -58,36 +55,11 @@ export default function ProjectsPage() {
           </FadeIn>
         </div>
 
-        {/* Featured — same ProjectCard component */}
-        {featured.length > 0 && (
-          <div
-            className="s"
-            style={{ backgroundColor: 'var(--color-surface)', borderTop: 'var(--border-1)', borderBottom: 'var(--border-1)' }}
-          >
-            <div className="c">
-              <FadeIn><span className="eyebrow">Featured</span></FadeIn>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-6)' }}>
-                {featured.map((p, i) => (
-                  <FadeIn key={p.slug} delay={i * 0.08}>
-                    <ProjectCard project={p} />
-                  </FadeIn>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* All projects */}
-        <div className="s">
+        {/* Clean minimal project cards with morphing detail modal */}
+        <div className="s" style={{ borderTop: 'var(--border-1)', backgroundColor: 'var(--color-bg-2)' }}>
           <div className="c">
             <FadeIn><span className="eyebrow">All Projects</span></FadeIn>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 'var(--sp-4)' }}>
-              {all.map((p, i) => (
-                <FadeIn key={p.slug} delay={i * 0.05}>
-                  <ProjectCard project={p} />
-                </FadeIn>
-              ))}
-            </div>
+            <ProjectsShowcase projects={projects} />
           </div>
         </div>
 

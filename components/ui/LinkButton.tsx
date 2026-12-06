@@ -34,7 +34,7 @@ export default function LinkButton({ href, children, variant = 'primary', id, do
   const variants: Record<Variant, React.CSSProperties> = {
     primary: {
       backgroundColor: 'var(--color-fg)',
-      color: '#ffffff',
+      color: 'var(--color-btn-primary-fg)',
       border: '1px solid var(--color-fg)',
     },
     secondary: {

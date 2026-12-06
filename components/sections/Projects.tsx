@@ -60,44 +60,36 @@ export function ProjectCard({ project }: { project: Project }) {
       whileHover={{ y: -3, boxShadow: 'var(--shadow-card-hover)' }}
       transition={{ duration: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
     >
-      {/* Poster — shown when poster path set; neutral placeholder otherwise */}
-      {project.poster ? (
-        <div style={{ width: '100%', height: '280px', position: 'relative', backgroundColor: 'var(--color-bg-2)', overflow: 'hidden' }}>
-          <motion.div
-            style={{ position: 'absolute', inset: 0 }}
-            whileHover={{ scale: 1.02 }}
-            transition={{ duration: 0.22 }}
-          >
-            <Image
-              src={project.poster}
-              alt={`${project.title} poster`}
-              fill
-              style={{ objectFit: 'cover' }}
-              sizes="(max-width: 1200px) 100vw, 1200px"
-            />
-          </motion.div>
-        </div>
-      ) : (
-        <div style={{ width: '100%', height: '280px', backgroundColor: 'var(--color-bg-2)', borderBottom: 'var(--border-1)' }} />
-      )}
-
       <div className="card-body" style={{ padding: 'var(--sp-8) var(--sp-10)' }}>
-        {/* Title */}
-        <h3 style={{
-          fontSize: 'var(--text-title)',
-          fontWeight: 'var(--text-title-weight)',
-          letterSpacing: 'var(--text-title-tracking)',
-          color: 'var(--color-fg)',
-          lineHeight: 1.2,
-          marginBottom: 'var(--sp-3)',
-        }}>
-          {project.title}
-        </h3>
+        {/* Header: Title + Description on left, optional company logo on right */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 'var(--sp-6)', marginBottom: 'var(--sp-6)' }}>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <h3 style={{
+              fontSize: 'var(--text-title)',
+              fontWeight: 'var(--text-title-weight)',
+              letterSpacing: 'var(--text-title-tracking)',
+              color: 'var(--color-fg)',
+              lineHeight: 1.2,
+              marginBottom: 'var(--sp-3)',
+            }}>
+              {project.title}
+            </h3>
 
-        {/* Description */}
-        <p style={{ fontSize: 'var(--text-body)', color: 'var(--color-fg-2)', lineHeight: 'var(--text-body-leading)', marginBottom: 'var(--sp-6)', maxWidth: '720px' }}>
-          {project.description}
-        </p>
+            <p style={{ fontSize: 'var(--text-body)', color: 'var(--color-fg-2)', lineHeight: 'var(--text-body-leading)', maxWidth: '720px' }}>
+              {project.description}
+            </p>
+          </div>
+
+          {project.companyLogo && (
+            <Image
+              src={project.companyLogo}
+              alt={`${project.title} partner logo`}
+              width={68}
+              height={68}
+              style={{ borderRadius: '12px', objectFit: 'cover', flexShrink: 0 }}
+            />
+          )}
+        </div>
 
         {/* Engineering details */}
         {(project.problem || project.whatIBuilt || project.engineering) && (
