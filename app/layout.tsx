@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
-import FloatingDock from '@/components/navigation/FloatingDock'
+import TopNav from '@/components/navigation/TopNav'
 import WelcomeIntro from '@/components/ui/WelcomeIntro'
 
 const inter = Inter({
@@ -39,8 +39,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={inter.variable} data-scroll-behavior="smooth">
       <body suppressHydrationWarning>
         <WelcomeIntro />
+        <TopNav />
         {children}
-        <FloatingDock />
       </body>
     </html>
   )

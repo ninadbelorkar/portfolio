@@ -7,19 +7,25 @@
 :root {
   color-scheme: dark;
   /* ── Colors ─────────────────────────────────────────────── */
-  --color-bg:       #0D0D0F;   /* page background */
-  --color-bg-2:     #141417;   /* alternate section background */
-  --color-surface:  #18181C;   /* card / panel surface */
-  --color-fg:       #F4F4F5;   /* primary text */
-  --color-fg-2:     #B4B4BC;   /* secondary text */
-  --color-fg-3:     #7A7A85;   /* muted text / metadata */
-  --color-border:   #27272D;   /* dividers, card borders */
-  --color-accent:   #60A5FA;   /* links, focus ring */
-  --color-btn-primary-fg: #0D0D0F;
-  --color-dock-bg: rgba(24, 24, 28, 0.88);
+  --color-bg:       #0B0B0D;   /* page background */
+  --color-bg-2:     #111114;   /* alternate section background */
+  --color-surface:  #1A1A1E;   /* card / panel surface */
+  --color-fg:       #F5F5F5;   /* primary text */
+  --color-fg-2:     #A1A1AA;   /* secondary text */
+  --color-fg-3:     #71717A;   /* muted text / metadata */
+  --color-border:   rgba(255, 255, 255, 0.10); /* dividers, card borders */
+  --color-accent:   #F28C28;   /* accent orange */
+  --color-orange:   #F28C28;
+  --color-orange-fg: #0B0B0D;
+  --color-btn-primary-fg: #0B0B0D;
+  --color-nav-scrolled-bg: rgba(11, 11, 13, 0.80);
+  --color-dock-bg: rgba(26, 26, 30, 0.90);
   --color-dock-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.30);
   --color-modal-backdrop: rgba(9, 9, 11, 0.74);
   --color-modal-shadow: 0 24px 64px -12px rgba(0, 0, 0, 0.65), 0 8px 24px -6px rgba(0, 0, 0, 0.40);
+  --color-fog-1: rgba(135, 140, 150, 0.24);
+  --color-fog-2: rgba(175, 180, 190, 0.17);
+  --color-fog-3: rgba(110, 114, 124, 0.20);
 
   /* ── Typography ─────────────────────────────────────────── */
   /* Display — hero name only */
@@ -243,4 +249,137 @@ section[id] { scroll-margin-top: 1rem; }
 .footer-social-link:hover {
   color: var(--color-fg);
   transform: translateY(-1px);
+}
+
+/* ── Top Navigation Responsive ───────────────────────────────── */
+.topnav-desktop-links { display: flex; }
+.topnav-desktop-actions { display: flex; }
+.topnav-mobile-toggle { display: none; }
+
+@media (max-width: 900px) {
+  .topnav-desktop-links { display: none !important; }
+  .topnav-desktop-actions { display: none !important; }
+  .topnav-mobile-toggle { display: inline-flex !important; }
+}
+
+/* ── Hero Alex-Style Stage Responsive ────────────────────────── */
+@media (max-width: 900px) {
+  .hero-alex-stage {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto !important;
+    gap: 24px !important;
+    text-align: left !important;
+  }
+  .hero-alex-title,
+  .hero-alex-portrait,
+  .hero-alex-tagline,
+  .hero-alex-role,
+  .hero-alex-scroll {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+    justify-self: start !important;
+    text-align: left !important;
+    max-width: none !important;
+  }
+  .hero-alex-portrait {
+    justify-self: center !important;
+    width: 100% !important;
+    max-width: 380px !important;
+    height: 410px !important;
+  }
+  .hero-alex-scroll {
+    justify-self: end !important;
+  }
+}
+
+/* ── Organic Animated Grey Fog Keyframes ─────────────────────── */
+@keyframes fogDriftOne {
+  0% {
+    transform: translate3d(-4%, 2%, 0) scale(1);
+    opacity: 0.72;
+  }
+  35% {
+    transform: translate3d(5%, -3%, 0) scale(1.07);
+    opacity: 0.90;
+  }
+  70% {
+    transform: translate3d(2%, 4%, 0) scale(0.96);
+    opacity: 0.68;
+  }
+  100% {
+    transform: translate3d(-4%, 2%, 0) scale(1);
+    opacity: 0.72;
+  }
+}
+
+@keyframes fogDriftTwo {
+  0% {
+    transform: translate3d(5%, -2%, 0) scale(1.04) rotate(0deg);
+    opacity: 0.62;
+  }
+  45% {
+    transform: translate3d(-5%, 3%, 0) scale(0.95) rotate(3deg);
+    opacity: 0.84;
+  }
+  80% {
+    transform: translate3d(3%, 1%, 0) scale(1.06) rotate(-2deg);
+    opacity: 0.58;
+  }
+  100% {
+    transform: translate3d(5%, -2%, 0) scale(1.04) rotate(0deg);
+    opacity: 0.62;
+  }
+}
+
+@keyframes fogDriftThree {
+  0% {
+    transform: translate3d(0%, 3%, 0) scale(0.98);
+    opacity: 0.50;
+  }
+  50% {
+    transform: translate3d(-4%, -4%, 0) scale(1.08);
+    opacity: 0.76;
+  }
+  100% {
+    transform: translate3d(0%, 3%, 0) scale(0.98);
+    opacity: 0.50;
+  }
+}
+
+.hero-fog-layer-1 {
+  animation: fogDriftOne 28s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-fog-layer-2 {
+  animation: fogDriftTwo 36s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-fog-layer-3 {
+  animation: fogDriftThree 22s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 768px) {
+  .hero-fog-svg-filter {
+    display: none;
+  }
+  .hero-fog-layer-1 {
+    animation-duration: 38s;
+    opacity: 0.55;
+  }
+  .hero-fog-layer-2,
+  .hero-fog-layer-3 {
+    animation: none;
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-fog-layer-1,
+  .hero-fog-layer-2,
+  .hero-fog-layer-3 {
+    animation: none !important;
+  }
 }

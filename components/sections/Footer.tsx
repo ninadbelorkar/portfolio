@@ -11,7 +11,7 @@ export default function Footer() {
         backgroundColor: 'var(--color-surface)',
         borderTop: 'var(--border-1)',
         paddingTop: 'var(--sp-6)',
-        paddingBottom: '96px', /* clearance for floating dock */
+        paddingBottom: 'var(--sp-8)',
       }}
     >
       <div
