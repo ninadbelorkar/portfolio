@@ -86,6 +86,7 @@ export function ProjectCard({ project }: { project: Project }) {
               alt={`${project.title} partner logo`}
               width={68}
               height={68}
+              className="project-card-logo"
               style={{ borderRadius: '12px', objectFit: 'cover', flexShrink: 0 }}
             />
           )}
@@ -138,8 +139,8 @@ export function ProjectCard({ project }: { project: Project }) {
 
 function DetailRow({ label, text }: { label: string; text: string }) {
   return (
-    <div style={{ display: 'flex', gap: 'var(--sp-4)', alignItems: 'baseline' }}>
-      <span style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.13em', textTransform: 'uppercase', color: 'var(--color-fg-3)', flexShrink: 0, minWidth: '76px' }}>
+    <div className="detail-row" style={{ display: 'flex', gap: 'var(--sp-4)', alignItems: 'baseline' }}>
+      <span className="detail-row-label" style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.13em', textTransform: 'uppercase', color: 'var(--color-fg-3)', flexShrink: 0, minWidth: '76px' }}>
         {label}
       </span>
       <p style={{ fontSize: 'var(--text-small)', color: 'var(--color-fg-2)', lineHeight: 'var(--text-small-leading)' }}>

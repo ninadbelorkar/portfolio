@@ -123,7 +123,7 @@ export default function Contact() {
                         backgroundColor: 'var(--color-surface)',
                         border: 'var(--border-1)',
                         borderRadius: '10px',
-                        boxShadow: '0 8px 24px rgba(0,0,0,0.10)',
+                        boxShadow: 'var(--shadow-card-hover)',
                         overflow: 'hidden',
                         zIndex: 40,
                       }}

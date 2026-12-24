@@ -35,7 +35,7 @@ export default function ProjectsShowcase({ projects }: { projects: Project[] }) 
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
           gap: 'var(--sp-6)',
           transition: 'filter 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease',
           filter: selected ? 'blur(10px)' : 'blur(0px)',
@@ -105,6 +105,7 @@ export default function ProjectsShowcase({ projects }: { projects: Project[] }) 
                       alt={`${project.title} partner logo`}
                       width={56}
                       height={56}
+                      className="project-card-logo"
                       style={{ width: '56px', height: '56px', borderRadius: '10px', objectFit: 'cover', flexShrink: 0 }}
                     />
                   )}
@@ -167,6 +168,7 @@ export default function ProjectsShowcase({ projects }: { projects: Project[] }) 
         {selected && (
           <motion.div
             key="project-modal-backdrop"
+            className="project-modal-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -205,7 +207,7 @@ export default function ProjectsShowcase({ projects }: { projects: Project[] }) 
               }}
             >
               {/* Modal Body */}
-              <div style={{ padding: 'var(--sp-8)' }}>
+              <div className="project-modal-body" style={{ padding: 'var(--sp-8)' }}>
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 'var(--sp-4)', marginBottom: 'var(--sp-3)' }}>
                   <motion.h2
                     id={`modal-title-${selected.slug}`}
@@ -289,6 +291,7 @@ export default function ProjectsShowcase({ projects }: { projects: Project[] }) 
                       alt={`${selected.title} partner logo`}
                       width={60}
                       height={60}
+                      className="project-card-logo"
                       style={{ width: '60px', height: '60px', borderRadius: '12px', objectFit: 'cover', flexShrink: 0 }}
                     />
                   )}
@@ -412,8 +415,9 @@ export default function ProjectsShowcase({ projects }: { projects: Project[] }) 
 
 function DetailRow({ label, text }: { label: string; text: string }) {
   return (
-    <div style={{ display: 'flex', gap: 'var(--sp-4)', alignItems: 'baseline' }}>
+    <div className="detail-row" style={{ display: 'flex', gap: 'var(--sp-4)', alignItems: 'baseline' }}>
       <span
+        className="detail-row-label"
         style={{
           fontSize: '10px',
           fontWeight: 700,

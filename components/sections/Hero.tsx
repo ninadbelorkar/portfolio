@@ -20,7 +20,7 @@ export default function Hero() {
       style={{
         position: 'relative',
         backgroundColor: 'var(--color-bg)',
-        minHeight: 'calc(100vh - 76px)',
+        minHeight: 'calc(100svh - 76px)',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',

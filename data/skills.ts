@@ -14,7 +14,6 @@ export const skills: SkillCategory[] = [
       'AWS (EC2, S3, Lambda, API Gateway, Fargate, SNS, IAM)',
       'Docker',
       'Terraform',
-      'Infrastructure as Code',
       'Ansible',
       'Linux',
       'Bash',

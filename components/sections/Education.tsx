@@ -69,7 +69,7 @@ export default function Education() {
                   </p>
                 </div>
 
-                <div style={{ textAlign: 'right', flexShrink: 0, paddingTop: '2px' }}>
+                <div className="exp-meta" style={{ textAlign: 'right', flexShrink: 0, paddingTop: '2px' }}>
                   <time
                     style={{
                       display: 'block',

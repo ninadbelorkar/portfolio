@@ -44,8 +44,8 @@ export default function About() {
 
           {/* Currently — the ONLY place this appears on the site */}
           <FadeIn delay={0.17}>
-            <div style={{ display: 'flex', gap: 'var(--sp-6)', paddingTop: 'var(--sp-6)', borderTop: 'var(--border-1)', alignItems: 'center', justifyContent: 'space-between' }}>
-              <div style={{ display: 'flex', gap: 'var(--sp-6)', alignItems: 'baseline' }}>
+            <div className="about-meta-row" style={{ display: 'flex', gap: 'var(--sp-6)', paddingTop: 'var(--sp-6)', borderTop: 'var(--border-1)', alignItems: 'center', justifyContent: 'space-between' }}>
+              <div className="about-meta-left" style={{ display: 'flex', gap: 'var(--sp-6)', alignItems: 'baseline' }}>
                 <span className="eyebrow" style={{ marginBottom: 0, flexShrink: 0, minWidth: '84px' }}>Currently</span>
                 <div>
                   <p style={{ fontSize: 'var(--text-body)', fontWeight: 600, color: 'var(--color-fg)', marginBottom: '2px' }}>
@@ -68,8 +68,8 @@ export default function About() {
 
           {/* Education */}
           <FadeIn delay={0.21}>
-            <div style={{ display: 'flex', gap: 'var(--sp-6)', paddingTop: 'var(--sp-6)', marginTop: 'var(--sp-6)', borderTop: 'var(--border-1)', alignItems: 'center', justifyContent: 'space-between' }}>
-              <div style={{ display: 'flex', gap: 'var(--sp-6)', alignItems: 'baseline' }}>
+            <div className="about-meta-row" style={{ display: 'flex', gap: 'var(--sp-6)', paddingTop: 'var(--sp-6)', marginTop: 'var(--sp-6)', borderTop: 'var(--border-1)', alignItems: 'center', justifyContent: 'space-between' }}>
+              <div className="about-meta-left" style={{ display: 'flex', gap: 'var(--sp-6)', alignItems: 'baseline' }}>
                 <span className="eyebrow" style={{ marginBottom: 0, flexShrink: 0, minWidth: '84px' }}>Education</span>
                 <div>
                   <p style={{ fontSize: 'var(--text-body)', fontWeight: 600, color: 'var(--color-fg)', marginBottom: '2px' }}>

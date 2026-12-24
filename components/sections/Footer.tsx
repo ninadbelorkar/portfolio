@@ -15,7 +15,7 @@ export default function Footer() {
       }}
     >
       <div
-        className="c"
+        className="c footer-inner"
         style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--sp-4)' }}
       >
         {/* Left: name + subtitle */}

@@ -100,7 +100,7 @@
    ════════════════════════════════════════════════════════════════════ */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -116,6 +116,7 @@ body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-size: var(--text-body);
   line-height: var(--text-body-leading);
+  overflow-x: hidden;
   transition: background-color 0.2s ease, color 0.2s ease;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -166,11 +167,11 @@ section[id] { scroll-margin-top: 1rem; }
 
 /* ── Responsive ──────────────────────────────────────────────── */
 
-/* ── Tablet (≤ 900px) ── */
-@media (max-width: 900px) {
+/* ── Tablet (≤ 1024px) ── */
+@media (max-width: 1024px) {
   :root {
     --content-gutter: 32px;
-    --text-display: clamp(52px, 8vw, 80px);
+    --text-display: clamp(50px, 7.5vw, 76px);
   }
   .s {
     padding-top: var(--sp-16);
@@ -182,47 +183,64 @@ section[id] { scroll-margin-top: 1rem; }
 @media (max-width: 640px) {
   :root {
     --content-gutter: 20px;
-    --text-display: clamp(44px, 12vw, 64px);
+    --text-display: clamp(42px, 11.5vw, 60px);
   }
   .s {
-    padding-top: var(--sp-14);
-    padding-bottom: var(--sp-14);
+    padding-top: var(--sp-12);
+    padding-bottom: var(--sp-12);
   }
-
-  /* Hero: stack column on mobile — photo drops below identity */
-  .hero-layout {
-    flex-direction: column !important;
-    gap: var(--sp-6) !important;
-  }
-  .hero-left  { order: 1; }
-  .hero-photo { order: 2; }
-
-  /* Tagline wraps naturally on mobile */
-  .hero-tagline { white-space: normal !important; text-align: center; }
 
   /* Skills grid collapses to single column */
   .skills-row { grid-template-columns: 1fr !important; gap: var(--sp-1) !important; }
 
-  /* Experience: date wraps below role */
+  /* Experience & Education: date + location wraps cleanly below role/institution */
   .exp-header {
     flex-direction: column !important;
     align-items: flex-start !important;
-    gap: var(--sp-1) !important;
+    gap: var(--sp-2) !important;
+  }
+  .exp-meta {
+    text-align: left !important;
+    padding-top: 0 !important;
   }
 
-  /* Contact buttons stack vertically */
-  .contact-actions { flex-direction: column !important; align-items: flex-start !important; }
+  /* Project detail rows stack vertically on mobile for full-width readability */
+  .detail-row {
+    flex-direction: column !important;
+    gap: 4px !important;
+  }
+  .detail-row-label {
+    min-width: 0 !important;
+  }
 
-  /* Project card body — tighter padding */
-  .card-body { padding: var(--sp-6) !important; }
+  /* About Currently & Education rows stack label above text on mobile */
+  .about-meta-row {
+    gap: var(--sp-4) !important;
+    align-items: flex-start !important;
+  }
+  .about-meta-left {
+    flex-direction: column !important;
+    gap: 4px !important;
+  }
+
+  /* Project card body & modal — tighter padding on mobile */
+  .card-body { padding: var(--sp-5) !important; }
+  .project-card-logo { width: 44px !important; height: 44px !important; }
+  .project-modal-backdrop { padding: 12px !important; }
+  .project-modal-body { padding: var(--sp-5) !important; }
 
   /* About statement — slightly smaller on mobile */
-  .about-statement { font-size: clamp(22px, 6vw, 32px) !important; }
+  .about-statement { font-size: clamp(22px, 6vw, 30px) !important; }
 
   /* Section eyebrow — less bottom margin */
-  .eyebrow { margin-bottom: var(--sp-8); }
+  .eyebrow { margin-bottom: var(--sp-6); }
 
-  /* Footer right column aligns left when stacked on mobile */
+  /* Footer stacks cleanly on mobile */
+  .footer-inner {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: var(--sp-5) !important;
+  }
   .footer-right { align-items: flex-start !important; }
 }
 
@@ -230,12 +248,8 @@ section[id] { scroll-margin-top: 1rem; }
 @media (max-width: 420px) {
   :root {
     --content-gutter: 16px;
-    --text-display: clamp(40px, 13vw, 56px);
+    --text-display: clamp(38px, 12vw, 52px);
   }
-  /* Dock: compact on very small screens */
-  .dock-btn { width: 32px !important; height: 32px !important; }
-  .dock-icon { width: 14px !important; height: 14px !important; }
-  .dock-inner { padding: 4px 6px !important; gap: 1px !important; }
 }
 
 .footer-social-link {
@@ -256,18 +270,60 @@ section[id] { scroll-margin-top: 1rem; }
 .topnav-desktop-actions { display: flex; }
 .topnav-mobile-toggle { display: none; }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .topnav-desktop-links { display: none !important; }
   .topnav-desktop-actions { display: none !important; }
   .topnav-mobile-toggle { display: inline-flex !important; }
 }
 
 /* ── Hero Alex-Style Stage Responsive ────────────────────────── */
-@media (max-width: 900px) {
+/* Tablet (641px – 1024px): clean 2-column balanced grid */
+@media (max-width: 1024px) and (min-width: 641px) {
+  .hero-alex-stage {
+    grid-template-columns: 1fr 1fr !important;
+    grid-template-rows: auto auto auto !important;
+    gap: 20px 32px !important;
+    align-items: center !important;
+  }
+  .hero-alex-title {
+    grid-column: 1 / 2 !important;
+    grid-row: 1 / 2 !important;
+    padding-top: 12px !important;
+  }
+  .hero-alex-tagline {
+    grid-column: 1 / 2 !important;
+    grid-row: 2 / 3 !important;
+    justify-self: start !important;
+    text-align: left !important;
+    max-width: 340px !important;
+  }
+  .hero-alex-role {
+    grid-column: 1 / 2 !important;
+    grid-row: 3 / 4 !important;
+    align-self: end !important;
+  }
+  .hero-alex-portrait {
+    grid-column: 2 / 3 !important;
+    grid-row: 1 / 3 !important;
+    width: 100% !important;
+    max-width: 360px !important;
+    height: 450px !important;
+    align-self: end !important;
+  }
+  .hero-alex-scroll {
+    grid-column: 2 / 3 !important;
+    grid-row: 3 / 4 !important;
+    justify-self: end !important;
+    align-self: end !important;
+  }
+}
+
+/* Mobile (≤ 640px): clean single-column flow */
+@media (max-width: 640px) {
   .hero-alex-stage {
     grid-template-columns: 1fr !important;
     grid-template-rows: auto !important;
-    gap: 24px !important;
+    gap: 18px !important;
     text-align: left !important;
   }
   .hero-alex-title,
@@ -281,14 +337,18 @@ section[id] { scroll-margin-top: 1rem; }
     text-align: left !important;
     max-width: none !important;
   }
+  .hero-alex-title {
+    padding-top: 4px !important;
+  }
   .hero-alex-portrait {
     justify-self: center !important;
     width: 100% !important;
-    max-width: 380px !important;
-    height: 410px !important;
+    max-width: 310px !important;
+    height: 330px !important;
   }
   .hero-alex-scroll {
     justify-self: end !important;
+    padding-top: 4px !important;
   }
 }
 
